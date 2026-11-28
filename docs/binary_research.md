@@ -449,3 +449,20 @@ Büyük mum anlarında ödeme genelde düşmüyor (16:30 ABD verisinde çoğu pa
 üstünde, %78–88). Düşük ödemeler (%20–47) o saatlerde zaten dalgalı paritelerde; büyük mumun
 sebep olduğu söylenemez. Gece 00–02 (gün dönümü) ödemeleri bilinmiyor; 1 Aralık gecesi demo
 denemesinde not edilecek.
+
+### 16c. OTC haberden etkileniyor mu? (4 Eylül 2026, ABD istihdam günü)
+
+Kaynak: kullanıcının PC'de Pocket Option'dan kaydettiği OTC fiyatları (EURUSD OTC ve AUDCHF OTC,
+4 Eylül 2026 00:03–17:38 UTC, ~132 bin fiyat). O gün ABD tarım dışı istihdam 12:30 UTC'de
+(TSİ 15:30) açıklandı. Karşılaştırma: aynı saatlerin gerçek fiyatı (Yahoo saatlik).
+
+- **OTC fiyatı gerçek fiyattan tamamen kopuk:** OTC EURUSD gün boyu gerçek EURUSD'nin %2,3–2,9
+  üstünde (OTC ~1,19, gerçek ~1,16); OTC AUDCHF %0,5–3,6 üstünde ve fark saatten saate değişiyor.
+- **Hareketler birbirini izlemiyor:** saatlik değişimlerin korelasyonu EURUSD −0,15, AUDCHF −0,19.
+- **Haber anında tepki yok:** 12:30 UTC'deki OTC EURUSD mumu 3,3 pip aralıkla günün sıradan
+  mumlarından (medyan 3,6 pip; ilk %63'te). OTC'de gün boyunca ≥6× büyük mum hiç yok.
+  AUDCHF OTC 12:28–12:36 arası dalgalı ama günün diğer saatlerinde de aynı büyüklükte mumlar var.
+
+Sonuç: Pocket'ın OTC fiyatları gerçek piyasadan ve ekonomik haberlerden bağımsız üretiliyor.
+Haber Masası'nın bilgisi OTC paritelerde işe yaramaz. (Tek gün, iki parite; 30 Kasım ve 4 Aralık
+ekran görüntüsü testleriyle doğrulanacak.)
