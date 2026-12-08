@@ -508,3 +508,26 @@ Williams %R, seans, mum yönü, fitil) + filtresiz = 304 birleşim, vade 3/5 dk,
 - Seçimde %55'e kadar çıkan birleşimler sınavda %48–%53'e düştü; hiçbiri sınav eşiğini (p < 0,005) geçmedi.
 - Filtreler tek başına da işe yaramadı: her filtre tüm sinyallerle birlikte %48–%51,7 (ATR yüksek sınavda %53,5 ama seçimde %49,3 — tutarsız).
 - Sonuç: Ek göstergeler yanlış sinyalleri ayıklamıyor; yalnızca işlem sayısını azaltıyor.
+
+## 19. Kırılım → destek/direnç → senaryo → risk yönetimi (8 Aralık 2026)
+
+Kullanıcı fikri: grafik kırınca seviyeyi destek/direnç olarak çiz, olası senaryoları çiz, riski yöneterek gir.
+`binary/breakout_sr.py` (kurallar sonuca bakmadan sabitlendi): seviye = son 20 mumun en yükseği/en düşüğü; 10 mum içinde
+S1 momentum (hemen kırılım yönü), S2 geri test (seviyeye dokunup kırılım tarafında kapanış → kırılım yönü),
+S3 sahte kırılım (seviyenin öbür tarafında kapanış → ters yön). Risk yönetimi: kırılım mumu > 3 ATR ise girme,
+21–24 UTC girme, günde parite başına üst üste 2 kayıptan sonra dur, en fazla 10 işlem. 7 parite, 19.661 kırılım,
+giriş 1 mum gecikmeli; kâr işlem başı 10 $, %70 ödeme (başa baş %58,8).
+
+| Senaryo (20 Eki–7 Ara) | Risksiz | Risk yönetimiyle |
+|---|---|---|
+| S1 Momentum 3 dk | 7.850 / 8.337 (%48,5) −28.420 $ | 609 / 624 (%49,4) −1.977 $ |
+| S1 Momentum 5 dk | 7.114 / 7.369 (%49,1) −23.892 $ | 706 / 663 (%51,6) −1.688 $ |
+| S2 Geri test 3 dk | 5.513 / 5.672 (%49,3) −18.129 $ | 676 / 668 (%50,3) −1.948 $ |
+| S2 Geri test 5 dk | 5.090 / 5.254 (%49,2) −16.910 $ | 596 / 641 (%48,2) −2.238 $ |
+| S3 Sahte kırılım 3 dk | 2.484 / 2.603 (%48,8) −8.642 $ | 632 / 651 (%49,3) −2.086 $ |
+| S3 Sahte kırılım 5 dk | 2.441 / 2.518 (%49,2) −8.093 $ | 700 / 655 (%51,7) −1.650 $ |
+
+- Risk yönetimi isabeti değiştirmedi (%48–%52); işlem sayısını ~%90 azalttığı için zararı küçülttü.
+- Seçim dönemindeki en iyi iki satır (risk yön. S1 5 dk %52,7, S3 5 dk %52,5) sınavda %49,5 ve %50,2'ye düştü.
+- S1 momentum risksiz %48,5 (p<0,001): 1 dk grafikte kırılımlar hafifçe geri dönme eğiliminde; tersine girmek %51,5 eder,
+  yine başa başın çok altında.
