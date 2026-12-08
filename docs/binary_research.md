@@ -550,3 +550,6 @@ giriş 1 mum gecikmeli; kâr işlem başı 10 $, %70 ödeme (başa baş %58,8).
   Pocket Option'ın o saatteki fiyatı aynı sıçramayı gösteriyor mu ve ödeme oranı kaç, bilinmiyor.
 - Kural `binary/rollover_fade.py` ile sabitlendi; yalnızca 9 Aralık 2026 ve sonrası ileri test olarak sayılır.
   Geçme: ≥ 300 işlem ve %70 ödemenin başa başı (%58,8) üstünde p < 0,01.
+- 8 Aralık gece gözlemi (kullanıcı, Pocket Option demo, ~00:00 TSİ): GBPJPY, USDCHF, EURGBP gerçek piyasa paritesi
+  olarak o saatte **kapalı**. Avantajın büyük kısmı bu üç pariteden geliyordu; Pocket'ta bu saatte yalnızca OTC açık
+  (OTC broker üretimi, bkz. 16c) → kural Pocket'ta şimdilik uygulanamaz. Hangi gerçek paritelerin açık olduğu sorulacak.
