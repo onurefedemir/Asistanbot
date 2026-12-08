@@ -466,3 +466,27 @@ Kaynak: kullanıcının PC'de Pocket Option'dan kaydettiği OTC fiyatları (EURU
 Sonuç: Pocket'ın OTC fiyatları gerçek piyasadan ve ekonomik haberlerden bağımsız üretiliyor.
 Haber Masası'nın bilgisi OTC paritelerde işe yaramaz. (Tek gün, iki parite; 30 Kasım ve 4 Aralık
 ekran görüntüsü testleriyle doğrulanacak.)
+
+## 17. RSI + MACD birleşimleri — tüm pariteler (8 Aralık 2026)
+
+Soru: RSI ve MACD birlikte ne kadar doğru yön sinyali veriyor? 10 paritenin hepsi (20 Ekim – 7 Aralık, 1 dk mum),
+giriş sinyalden 1 mum sonra, vade 1/3/5 dk. Sekiz birleşim sonuca bakmadan sabitlendi (`binary/rsi_macd_grid.py`).
+
+Tüm pariteler birlikte (doğru / yanlış, oran):
+
+| Birleşim | 1 dk | 3 dk | 5 dk |
+|---|---|---|---|
+| K1 MACD kesişimi | 14.921 / 15.489 (%49,1) | 13.731 / 13.820 (%49,8) | 12.586 / 12.474 (%50,2) |
+| K2 RSI 50 kesişimi | 19.220 / 19.742 (%49,3) | 14.780 / 15.387 (%49,0) | 12.514 / 12.696 (%49,6) |
+| K3 MACD kesişimi + RSI 50 teyidi | 10.038 / 10.383 (%49,2) | 9.353 / 9.547 (%49,5) | 8.701 / 8.677 (%50,1) |
+| K4 Aşırı bölge + MACD kesişimi | 1.490 / 1.607 (%48,1) | 1.660 / 1.561 (%51,5) | 1.642 / 1.594 (%50,7) |
+| K5 RSI 30/70 dönüşü | 4.483 / 4.453 (%50,2) | 4.077 / 4.208 (%49,2) | 3.866 / 3.820 (%50,3) |
+| K6 RSI 30/70 dönüşü + MACD yönü | 4.013 / 3.974 (%50,2) | 3.689 / 3.804 (%49,2) | 3.534 / 3.460 (%50,5) |
+| K7 MACD sıfır kesişimi + RSI 50 | 6.732 / 6.749 (%49,9) | 6.454 / 6.422 (%50,1) | 6.159 / 6.004 (%50,6) |
+| K8 İkisi birlikte (3 mum içinde) | 8.599 / 8.965 (%49,0) | 7.599 / 7.911 (%49,0) | 7.222 / 7.295 (%49,7) |
+
+- 24 sonucun hepsi %48–%51,5 aralığında: yazı-tura. En iyisi K4 3 dk %51,5; %85 ödemede başa baş %54,05.
+- İki dönemde (20 Kasım öncesi/sonrası) hiçbir birleşim tutarlı biçimde %52'yi geçmedi.
+- Parite bazında en yüksek: K4 EURUSD 3 dk ve USDJPY 5 dk %55,7 (~340 işlem, p≈0,04). 240 test yapıldığı için
+  Bonferroni eşiği p < 0,0002; bu sonuçlar şansla açıklanır (aynı K4, EURJPY'de %44,1 ve USDCAD'de %40,9 çıktı).
+- 100'de 80 hedefine en yakın birleşim bile ~28 puan uzakta.
