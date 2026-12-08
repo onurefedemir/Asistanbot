@@ -531,3 +531,22 @@ giriş 1 mum gecikmeli; kâr işlem başı 10 $, %70 ödeme (başa baş %58,8).
 - Seçim dönemindeki en iyi iki satır (risk yön. S1 5 dk %52,7, S3 5 dk %52,5) sınavda %49,5 ve %50,2'ye düştü.
 - S1 momentum risksiz %48,5 (p<0,001): 1 dk grafikte kırılımlar hafifçe geri dönme eğiliminde; tersine girmek %51,5 eder,
   yine başa başın çok altında.
+
+## 20. Açık: gün dönümü sıçramasının tersine giriş — ÖN KAYIT (8 Aralık 2026)
+
+Önceki testlerdeki tesadüf olmayan iki iz denendi (tersine giriş, 1 mum gecikme, %70 ödeme, 10 $):
+
+| Deneme | 20 Eki–19 Kas | 20 Kas–7 Ara |
+|---|---|---|
+| A gece sıçraması (00–02 TSİ) tersine, 5 dk | 213 / 136 (%61,0) | 66 / 43 (%60,6) |
+| A aynı, 3 dk | 199 / 144 (%58,0) | 55 / 54 (%50,5) |
+| B gündüz sıçraması tersine, 5 dk | 129 / 127 (%50,4) | 95 / 97 (%49,5) |
+| C büyük kırılım mumu (> 2 ATR) tersine, 3 dk | 598 / 490 (%55,0) | 296 / 273 (%52,0) |
+
+- Yalnızca A 5 dk iki dönemde de %60 civarında kaldı. Örtüşmesiz sayımda 170 doğru / 112 yanlış (%60,3);
+  29 gecenin 22'si artıda; en çok GBPJPY 49/31, USDCHF 41/20, EURGBP 38/27, EURJPY 20/14.
+- Bu, gece 00–02 TSİ'de yalnızca ~10 işlem/gece demek. ~20 satır denendiği için sonuç yeni veride doğrulanmalı.
+- Büyük belirsizlik: Yahoo verisindeki gün dönümü sıçramaları kısmen kotasyon/spread genişlemesi olabilir.
+  Pocket Option'ın o saatteki fiyatı aynı sıçramayı gösteriyor mu ve ödeme oranı kaç, bilinmiyor.
+- Kural `binary/rollover_fade.py` ile sabitlendi; yalnızca 9 Aralık 2026 ve sonrası ileri test olarak sayılır.
+  Geçme: ≥ 300 işlem ve %70 ödemenin başa başı (%58,8) üstünde p < 0,01.
