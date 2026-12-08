@@ -490,3 +490,21 @@ Tüm pariteler birlikte (doğru / yanlış, oran):
 - Parite bazında en yüksek: K4 EURUSD 3 dk ve USDJPY 5 dk %55,7 (~340 işlem, p≈0,04). 240 test yapıldığı için
   Bonferroni eşiği p < 0,0002; bu sonuçlar şansla açıklanır (aynı K4, EURJPY'de %44,1 ve USDCAD'de %40,9 çıktı).
 - 100'de 80 hedefine en yakın birleşim bile ~28 puan uzakta.
+
+## 18. RSI + MACD sinyallerini başka göstergelerle ayıklama (8 Aralık 2026)
+
+`binary/indicator_filters.py`: 8 RSI+MACD sinyali × 18 filtre (Bollinger, Stokastik, EMA50, EMA50/200, ADX, ATR, CCI,
+Williams %R, seans, mum yönü, fitil) + filtresiz = 304 birleşim, vade 3/5 dk, giriş 1 mum gecikmeli, OHLC verisi olan
+7 parite. En iyiler 20 Ekim–19 Kasım'da seçildi, 20 Kasım–7 Aralık'ta (görmediği veri) sınandı.
+
+| Seçim döneminin en iyileri | Seçim | Sınav |
+|---|---|---|
+| MACD kesişimi + Williams %R uç, 3 dk | 263 / 215 (%55,0) | 111 / 101 (%52,4) |
+| Aşırı bölge + MACD + fitil teyidi, 3 dk | 354 / 301 (%54,0) | 164 / 159 (%50,8) |
+| RSI 50 kesişimi + ATR yüksek, 5 dk | 674 / 599 (%52,9) | 336 / 293 (%53,4, p=0,09) |
+| Aşırı bölge + MACD + Londra seansı, 3 dk | 207 / 186 (%52,7) | 109 / 97 (%52,9) |
+| Aşırı bölge + MACD + EMA50/200 trend, 5 dk | 169 / 152 (%52,6) | 71 / 69 (%50,7) |
+
+- Seçimde %55'e kadar çıkan birleşimler sınavda %48–%53'e düştü; hiçbiri sınav eşiğini (p < 0,005) geçmedi.
+- Filtreler tek başına da işe yaramadı: her filtre tüm sinyallerle birlikte %48–%51,7 (ATR yüksek sınavda %53,5 ama seçimde %49,3 — tutarsız).
+- Sonuç: Ek göstergeler yanlış sinyalleri ayıklamıyor; yalnızca işlem sayısını azaltıyor.
