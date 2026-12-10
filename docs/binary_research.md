@@ -566,3 +566,21 @@ Kural (bundan sonra değiştirilmez):
 Bu kural, takiplere bakıldıktan sonra fark edildi: 30 Kas–9 Ara takiplerinde ≥ 25 kat ilk mumlar 9 doğru / 2 yanlış,
 5–10 kat olanlar 0 doğru / 2 yanlış / 1 eşit. Uyarı: takvimden bağımsız tüm gündüz ≥ 25 kat sıçramalarında
 (20 Eki–8 Ara) aynı ölçüm 14 doğru / 16 yanlış verdi; kuralın avantajı varsa yalnızca takvimli haberlerden gelebilir.
+
+## 22. Büyük haber geçmiş çalışması (hızlı yol, 10 Ara 2026)
+
+`python -m binary.news_study --big --cache <önbellek> --out <csv>` — Dukascopy tik verisi, 2025 (seçim) / 2026 (sınav).
+Kapsam: NFP (ayın ilk cuması) + CPI penceresi (ayın 10–15'i) 8:30 ET, tüm Fed kararları, BoC kararları.
+İlk mumu ≥ 5 kat olan 111 (2025) + 91 (2026) parite-olay. Ölçüt: ilk mumun yönü, 1 mum gecikmeli giriş.
+
+| Kural (5 dk) | 2025 | 2026 |
+|---|---|---|
+| Tümü takip | 49/62 (%44) | 47/44 (%52) |
+| 25–50 kat takip | 17/12 (%59) | 18/10 (%64) |
+| ≥25 kat + güçlü kapanış takip | 16/12 (%57) | 23/15 (%61) |
+| 5–25 kat **ters** | 48/27 (%64) | 27/21 (%56) |
+| ≥25 kat takip, **2 dk** (ön kayıtlı aday) | 21/15 (%58) | 21/21 (%50) |
+
+Uyarılar: aynı gün USDJPY/USDCAD/USDCHF birlikte hareket ediyor, bağımsız örnek yılda ~20 gün.
+Yalnız USDJPY'de tüm kurallar ~%50. Hiçbiri %70 ödemede başabaş olan %58,8'i iki yılda da anlamlı biçimde geçmiyor.
+Sonuç: "girilebilir" kesin kural yok. Ön kayıtlı aday (≥25 kat, 2 dk) 2026'da tutmadı; ileri sayım yine de sürüyor.
