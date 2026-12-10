@@ -553,3 +553,16 @@ giriş 1 mum gecikmeli; kâr işlem başı 10 $, %70 ödeme (başa baş %58,8).
 - 8 Aralık gece gözlemi (kullanıcı, Pocket Option demo, ~00:00 TSİ): GBPJPY, USDCHF, EURGBP gerçek piyasa paritesi
   olarak o saatte **kapalı**. Avantajın büyük kısmı bu üç pariteden geliyordu; Pocket'ta bu saatte yalnızca OTC açık
   (OTC broker üretimi, bkz. 16c) → kural Pocket'ta şimdilik uygulanamaz. Hangi gerçek paritelerin açık olduğu sorulacak.
+
+## 21. Ön kayıt: büyük haber kuralı (10 Aralık 2026)
+
+Kural (bundan sonra değiştirilmez):
+- Yalnızca TradeOS takvimindeki yüksek etkili açıklamalar (Haber Masası'nın her gün takip kurduğu olaylar).
+- Açıklama dakikasında açılan 1 dk mum, o paritenin tipik dakikasının **≥ 25 katı** olmalı (`newsbar.py` ölçümü).
+- Giriş: ilk mumun kapanışında, ilk mumun yönünde. Vade 2 dk (sonraki 2 mum). Doğru = 2 mum sonunda fiyat aynı yönde.
+- Sayım yalnızca 10 Aralık 2026 16:30 TSİ (ABD TÜFE) ve sonrası. Geçme: ≥ 50 işlem ve %70 ödemenin başa başı
+  (%58,8) üstünde p < 0,01.
+
+Bu kural, takiplere bakıldıktan sonra fark edildi: 30 Kas–9 Ara takiplerinde ≥ 25 kat ilk mumlar 9 doğru / 2 yanlış,
+5–10 kat olanlar 0 doğru / 2 yanlış / 1 eşit. Uyarı: takvimden bağımsız tüm gündüz ≥ 25 kat sıçramalarında
+(20 Eki–8 Ara) aynı ölçüm 14 doğru / 16 yanlış verdi; kuralın avantajı varsa yalnızca takvimli haberlerden gelebilir.
