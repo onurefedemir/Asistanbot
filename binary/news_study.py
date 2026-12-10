@@ -50,15 +50,15 @@ def fetch_hour(pair: str, t: dt.datetime, cache: str) -> bytes | None:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
                 b = r.read()
             open(path, "wb").write(b)
-            time.sleep(0.4)
+            time.sleep(0.1)
             return b if b else None
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 open(path, "wb").write(b"")
                 return None
-            time.sleep(2 + 3 * k)
+            time.sleep(1 + 1.5 * k)
         except Exception:
-            time.sleep(2 + 3 * k)
+            time.sleep(1 + 1.5 * k)
     return None
 
 
@@ -90,43 +90,71 @@ def events():
     return out
 
 
+def hours_for(t_utc: dt.datetime):
+    """Ölçüm penceresi (açıklamadan 30 dk önce – 5 dk sonra) için gereken saat dosyaları."""
+    h = t_utc.replace(minute=0)
+    hs = [h]
+    if t_utc.minute < 30:
+        hs.insert(0, h - dt.timedelta(hours=1))
+    if t_utc.minute + 5 >= 60:
+        hs.append(h + dt.timedelta(hours=1))
+    return hs
+
+
+def measure_one(kind, d, tm, p, cache):
+    t_utc = dt.datetime.combine(d, tm, ET).astimezone(dt.timezone.utc).replace(tzinfo=None)
+    frames = []
+    for h in hours_for(t_utc):
+        b = fetch_hour(p, h, cache)
+        if b:
+            frames.append(minutes(b, h, p))
+    if not frames:
+        return None
+    m = pd.concat(frames).sort_index()
+    m = m[~m.index.duplicated()]
+    T = pd.Timestamp(t_utc, tz="UTC")
+    if T not in m.index or T - pd.Timedelta(minutes=1) not in m.index:
+        return None
+    pre = m.loc[T - pd.Timedelta(minutes=30): T - pd.Timedelta(minutes=1), "last"]
+    typ = pre.diff().abs().median()
+    if not typ or np.isnan(typ):
+        return None
+    c0 = m.at[T - pd.Timedelta(minutes=1), "last"]
+    o, h, l, c = m.loc[T, ["first", "max", "min", "last"]]
+    first = c - c0
+    row = {"tur": kind, "tarih": d.isoformat(), "utc": f"{t_utc:%H:%M}", "parite": p,
+           "pip": first / (0.01 if "JPY" in p else 0.0001), "kat": abs(first) / typ,
+           "kapanis_konumu": (c - l) / (h - l) if h > l else 0.5}
+    for k in (1, 2, 3, 5):
+        Tk = T + pd.Timedelta(minutes=k)
+        if Tk in m.index:
+            mv = m.at[Tk, "last"] - c
+            row[f"r{k}"] = int(np.sign(mv) * np.sign(first)) if mv != 0 else 0
+    return row
+
+
 def measure(cache: str, out_csv: str):
+    """1. geçiş: ABD 8:30 günlerinde yalnızca USDJPY (büyük günleri bulmak için), Fed/BoC tüm pariteler.
+    2. geçiş: USDJPY'de ilk mumu ≥ 5 kat olan ABD günleri için USDCAD ve USDCHF."""
     rows = []
     ev = events()
     for i, (kind, d, tm, pairs) in enumerate(ev):
-        t_utc = dt.datetime.combine(d, tm, ET).astimezone(dt.timezone.utc).replace(tzinfo=None)
-        hour = t_utc.replace(minute=0)
-        for p in pairs:
-            frames = []
-            for h in (hour - dt.timedelta(hours=1), hour, hour + dt.timedelta(hours=1)) if t_utc.minute < 30 else (hour, hour + dt.timedelta(hours=1)):
-                b = fetch_hour(p, h, cache)
-                if b:
-                    frames.append(minutes(b, h, p))
-            if not frames:
-                continue
-            m = pd.concat(frames).sort_index()
-            m = m[~m.index.duplicated()]
-            T = pd.Timestamp(t_utc, tz="UTC")
-            if T not in m.index or T - pd.Timedelta(minutes=1) not in m.index:
-                continue
-            pre = m.loc[T - pd.Timedelta(minutes=31): T - pd.Timedelta(minutes=1), "last"]
-            typ = pre.diff().abs().median()
-            if not typ or np.isnan(typ):
-                continue
-            c0 = m.at[T - pd.Timedelta(minutes=1), "last"]
-            o, h, l, c = m.loc[T, ["first", "max", "min", "last"]]
-            first = c - c0
-            row = {"tur": kind, "tarih": d.isoformat(), "utc": f"{t_utc:%H:%M}", "parite": p,
-                   "pip": first / (0.01 if "JPY" in p else 0.0001), "kat": abs(first) / typ,
-                   "kapanis_konumu": (c - l) / (h - l) if h > l else 0.5}
-            for k in (1, 2, 3, 5):
-                Tk = T + pd.Timedelta(minutes=k)
-                if Tk in m.index:
-                    mv = m.at[Tk, "last"] - c
-                    row[f"r{k}"] = int(np.sign(mv) * np.sign(first)) if mv != 0 else 0
-            rows.append(row)
+        for p in (["USDJPY"] if kind == "US" else pairs):
+            r = measure_one(kind, d, tm, p, cache)
+            if r:
+                rows.append(r)
         if i % 25 == 0:
-            print(f"{i}/{len(ev)} olay, {len(rows)} ölçüm", flush=True)
+            print(f"1. geçiş {i}/{len(ev)} olay, {len(rows)} ölçüm", flush=True)
+            pd.DataFrame(rows).to_csv(out_csv, index=False)
+    big = [r for r in rows if r["tur"] == "US" and r["kat"] >= 5]
+    for i, r0 in enumerate(big):
+        d = dt.date.fromisoformat(r0["tarih"])
+        for p in ("USDCAD", "USDCHF"):
+            r = measure_one("US", d, dt.time(8, 30), p, cache)
+            if r:
+                rows.append(r)
+        if i % 10 == 0:
+            print(f"2. geçiş {i}/{len(big)} gün", flush=True)
             pd.DataFrame(rows).to_csv(out_csv, index=False)
     pd.DataFrame(rows).to_csv(out_csv, index=False)
 
