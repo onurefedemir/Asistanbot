@@ -45,7 +45,7 @@ def fetch_hour(pair: str, t: dt.datetime, cache: str) -> bytes | None:
         b = open(path, "rb").read()
         return b if b else None
     url = f"https://datafeed.dukascopy.com/datafeed/{pair}/{t.year}/{t.month - 1:02d}/{t.day:02d}/{t.hour:02d}h_ticks.bi5"
-    for k in range(8):
+    for k in range(15):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
                 b = r.read()
@@ -56,9 +56,9 @@ def fetch_hour(pair: str, t: dt.datetime, cache: str) -> bytes | None:
             if e.code == 404:
                 open(path, "wb").write(b"")
                 return None
-            time.sleep(1 + 1.5 * k)
+            time.sleep(min(1 + k, 6))
         except Exception:
-            time.sleep(1 + 1.5 * k)
+            time.sleep(min(1 + k, 6))
     return None
 
 
@@ -74,12 +74,21 @@ def minutes(b: bytes, t: dt.datetime, pair: str) -> pd.Series:
     return s.resample("1min").agg(["first", "max", "min", "last"]).dropna()
 
 
-def events():
+# Büyük ABD günleri dışında, takvim kayması olan bilinen tarihler (tatil / 2025 hükümet kapanması).
+US_EXTRA = {"2025-07-03", "2025-10-24", "2025-11-20", "2025-12-16", "2025-12-18"}
+
+
+def big_us_day(d: dt.date) -> bool:
+    """Hızlı yol: NFP (ayın ilk cuması, gün ≤ 10) ve CPI penceresi (ayın 10–15'i, hafta içi)."""
+    return (d.weekday() == 4 and d.day <= 10) or 10 <= d.day <= 15 or d.isoformat() in US_EXTRA
+
+
+def events(big_only: bool = False):
     out = []
     d = dt.date(2025, 1, 2)
     end = dt.date(2026, 12, 9)
     while d <= end:
-        if d.weekday() < 5:
+        if d.weekday() < 5 and (not big_only or big_us_day(d)):
             out.append(("US", d, dt.time(8, 30), USD_PAIRS))
         ds = d.isoformat()
         if ds in FOMC:
@@ -133,11 +142,29 @@ def measure_one(kind, d, tm, p, cache):
     return row
 
 
-def measure(cache: str, out_csv: str):
+def prefetch(jobs, cache, workers=6):
+    """(parite, saat) dosyalarını paralel indir; sunucu isteklerin çoğunu yarıda kesiyor."""
+    from concurrent.futures import ThreadPoolExecutor
+    jobs = sorted(set(jobs))
+    done = 0
+    with ThreadPoolExecutor(workers) as ex:
+        for _ in ex.map(lambda j: fetch_hour(j[0], j[1], cache), jobs):
+            done += 1
+            if done % 20 == 0:
+                print(f"indirme {done}/{len(jobs)}", flush=True)
+
+
+def utc_of(d, tm):
+    return dt.datetime.combine(d, tm, ET).astimezone(dt.timezone.utc).replace(tzinfo=None)
+
+
+def measure(cache: str, out_csv: str, big_only: bool = False):
     """1. geçiş: ABD 8:30 günlerinde yalnızca USDJPY (büyük günleri bulmak için), Fed/BoC tüm pariteler.
     2. geçiş: USDJPY'de ilk mumu ≥ 5 kat olan ABD günleri için USDCAD ve USDCHF."""
     rows = []
-    ev = events()
+    ev = events(big_only)
+    prefetch([(p, h) for kind, d, tm, pairs in ev for p in (["USDJPY"] if kind == "US" else pairs)
+              for h in hours_for(utc_of(d, tm))], cache)
     for i, (kind, d, tm, pairs) in enumerate(ev):
         for p in (["USDJPY"] if kind == "US" else pairs):
             r = measure_one(kind, d, tm, p, cache)
@@ -147,6 +174,8 @@ def measure(cache: str, out_csv: str):
             print(f"1. geçiş {i}/{len(ev)} olay, {len(rows)} ölçüm", flush=True)
             pd.DataFrame(rows).to_csv(out_csv, index=False)
     big = [r for r in rows if r["tur"] == "US" and r["kat"] >= 5]
+    prefetch([(p, h) for r0 in big for p in ("USDCAD", "USDCHF")
+              for h in hours_for(utc_of(dt.date.fromisoformat(r0["tarih"]), dt.time(8, 30)))], cache)
     for i, r0 in enumerate(big):
         d = dt.date.fromisoformat(r0["tarih"])
         for p in ("USDCAD", "USDCHF"):
@@ -204,10 +233,11 @@ def main():
     ap.add_argument("--cache", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--big", action="store_true", help="hızlı yol: yalnızca NFP/CPI günleri + Fed + BoC")
     a = ap.parse_args()
     os.makedirs(a.cache, exist_ok=True)
     if not a.report:
-        measure(a.cache, a.out)
+        measure(a.cache, a.out, a.big)
     report(a.out)
 
 
