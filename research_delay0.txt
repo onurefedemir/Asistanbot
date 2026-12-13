@@ -1,6 +1,6 @@
-Veri: 518,244 dakika, 10 çift
+Veri: 518,245 dakika, 10 çift
 Eğitim: 2026-10-20 09:52 → 2026-11-26 09:55
-Test:   2026-11-26 09:55 → 2026-12-11 23:28
+Test:   2026-11-26 09:55 → 2026-12-11 23:59
 Ödeme %85 → başa baş kazanma oranı %54.05
 Giriş gecikmesi: 0 mum, vadeler: 1, 2, 3, 5 dk
 Denenen kombinasyon: 1056
