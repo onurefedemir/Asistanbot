@@ -1,6 +1,6 @@
 Ön kayıtlı adayların ileri doğrulaması (yalnızca kayıt tarihinden sonraki veri)
 
-cross_ml_30m_p60  kayıt 2026-11-18  veri 2026-12-14 18:50 UTC'ye kadar  →  KALDI
+cross_ml_30m_p60  kayıt 2026-11-18  veri 2026-12-14 19:25 UTC'ye kadar  →  KALDI
   ödeme %85: 1099.0 işlem, isabet %56.32, başa baş %54.05, işlem başı %4.2, p=0.0695
   ödeme %75: 1099.0 işlem, isabet %56.32, başa baş %57.14, işlem başı %-1.43, p=0.7187
 
