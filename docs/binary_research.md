@@ -593,7 +593,7 @@ Kod: `python -m binary.payout_recount --candles <klasör> --spikes <spikes.csv>`
 
 | Kural | Sonuç | İşlem ağırlıklı başa baş | 1 $ ile kâr |
 |---|---|---|---|
-| Haber takibi (≥5 kat, 2 mum) | 17/4/1 (%81) | ~%63 | +7,1 $ |
+| Haber takibi (≥5 kat, 2 mum) | 17/4/1 (%81) | %63,0 | +6,0 $ |
 | Gece sıçraması tersine, 9 Ara+ | 22/9 (%71) | %62,0 | +4,4 $ |
 | Gece sıçraması tersine, tüm geçmiş | 199/124 (%61,6) | %62,8 | −5,9 $ |
 | Supertrend (10,3) 5 dk seçim / sınav | %50,8 / %51,1 | %61,8 | −585 / −429 $ |
