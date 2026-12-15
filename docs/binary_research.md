@@ -584,3 +584,26 @@ Kapsam: NFP (ayın ilk cuması) + CPI penceresi (ayın 10–15'i) 8:30 ET, tüm 
 Uyarılar: aynı gün USDJPY/USDCAD/USDCHF birlikte hareket ediyor, bağımsız örnek yılda ~20 gün.
 Yalnız USDJPY'de tüm kurallar ~%50. Hiçbiri %70 ödemede başabaş olan %58,8'i iki yılda da anlamlı biçimde geçmiyor.
 Sonuç: "girilebilir" kesin kural yok. Ön kayıtlı aday (≥25 kat, 2 dk) 2026'da tutmadı; ileri sayım yine de sürüyor.
+
+## 23. Parite bazlı Pocket ödemesiyle yeniden sayım + 5 yeni gösterge (15 Ara 2026)
+
+Kullanıcı isteği: başa baş sabit %58,8 değil, paritenin kendi ödemesinden (14 Ara 07:42 TSİ Pocket demo, tek okuma).
+USDJPY %64 → %61,0 · USDCHF/USDCAD/AUDCAD %58 → %63,3 · EURJPY %78 → %56,2 · GBPJPY %53 → %65,4 · EURGBP %59 → %62,9.
+Kod: `python -m binary.payout_recount --candles <klasör> --spikes <spikes.csv>` (yalnız 7 Pocket paritesi).
+
+| Kural | Sonuç | İşlem ağırlıklı başa baş | 1 $ ile kâr |
+|---|---|---|---|
+| Haber takibi (≥5 kat, 2 mum) | 17/4/1 (%81) | ~%63 | +7,1 $ |
+| Gece sıçraması tersine, 9 Ara+ | 22/9 (%71) | %62,0 | +4,4 $ |
+| Gece sıçraması tersine, tüm geçmiş | 199/124 (%61,6) | %62,8 | −5,9 $ |
+| Supertrend (10,3) 5 dk seçim / sınav | %50,8 / %51,1 | %61,8 | −585 / −429 $ |
+| Heikin Ashi 3 dk | %49,2 / %49,1 | %62,3 | zarar |
+| Fisher Transform (10) 3 dk | %49,4 / %49,6 | %62,3 | zarar |
+| Hull MA (21) 5 dk | %50,1 / %49,9 | %62,2 | zarar |
+| Ichimoku (9,26) 5 dk | %50,4 / %49,5 | %62,2 | zarar |
+| Lab temel / F2a / F3a / F3c (29 Kas+) | %47,9 / %47,9 / %44,9 / %37,8 | ~%62 | zarar |
+| Kural v3 (3 mum) | %49,5 | %62,1 | −551 $ |
+
+Haber takibi parite bazlı: USDJPY 2/1 (1 eşit), USDCHF 3/1, USDCAD 6/1, AUDCAD 3/1, EURGBP 2/0, GBPJPY 1/0.
+Sonuç: 5 yeni göstergenin hiçbiri yazı-turadan ayrılmıyor; 118 testin hiçbiri Bonferroni eşiğini (p < 0,00042) geçmiyor.
+Gece sıçraması tersine tüm geçmişte ödeme farkıyla başa başın biraz altına düşüyor (GBPJPY %53 ödeme ile en çok zarar eden).
