@@ -1,6 +1,6 @@
-Veri: 585,668 dakika, 10 çift
+Veri: 585,671 dakika, 10 çift
 Eğitim: 2026-10-20 09:52 → 2026-12-01 22:29
-Test:   2026-12-01 22:29 → 2026-12-18 23:29
+Test:   2026-12-01 22:29 → 2026-12-18 23:59
 Ödeme %85 → başa baş kazanma oranı %54.05
 Giriş gecikmesi: 1 mum, vadeler: 1, 2, 3, 5 dk
 Denenen kombinasyon: 1056
@@ -19,7 +19,7 @@ roc_reversion       n=5,z=3.0                      2d ny_overlap | %54.63 n=410 
 roc_reversion       n=1,z=3.0                      3d     londra | %54.59 n=676    | %48.29 n=350     0.9868  hayır
 roc_reversion       n=5,z=3.0                      3d     londra | %54.46 n=314    | %54.49 n=167     0.4858  hayır
 streak_momentum     m=7                            5d       asya | %54.43 n=395    | % 49.4 n=166        0.9  hayır
-zscore_reversion    n=10,z=2.5                     3d       asya | %54.22 n=557    | %51.43 n=280     0.8268  hayır
+zscore_reversion    n=10,z=2.5                     3d       asya | %54.22 n=557    | %51.25 n=281     0.8424  hayır
 zscore_reversion    n=50,z=3.0                     2d       asya | %54.15 n=796    | %57.26 n=365     0.1197  hayır
 
 Testi geçen strateji: 0 / 15 (eşik p < 0.0033)
