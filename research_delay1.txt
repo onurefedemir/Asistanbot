@@ -1,4 +1,4 @@
-Veri: 644,380 dakika, 10 çift
+Veri: 644,381 dakika, 10 çift
 Eğitim: 2026-10-20 09:52 → 2026-12-07 00:21
 Test:   2026-12-07 00:21 → 2026-12-25 23:28
 Ödeme %85 → başa baş kazanma oranı %54.05
