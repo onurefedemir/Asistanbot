@@ -1,25 +1,25 @@
-Veri: 644,381 dakika, 10 çift
-Eğitim: 2026-10-20 09:52 → 2026-12-07 00:21
-Test:   2026-12-07 00:21 → 2026-12-25 23:28
+Veri: 651,019 dakika, 10 çift
+Eğitim: 2026-10-20 09:52 → 2026-12-07 08:30
+Test:   2026-12-07 08:30 → 2026-12-28 11:38
 Ödeme %85 → başa baş kazanma oranı %54.05
 Giriş gecikmesi: 1 mum, vadeler: 1, 2, 3, 5 dk
 Denenen kombinasyon: 1056
 
 strateji            parametre                    vade      seans |          eğitim |            test       p  geçti
-rsi_reversion       n=14,lo=20,hi=80               1d     londra | %56.95 n=446    | %50.79 n=189     0.8346  hayır
-roc_reversion       n=5,z=3.0                      5d     londra | %56.48 n=347    | %42.25 n=142     0.9982  hayır
-roc_reversion       n=3,z=3.0                      3d     londra | %56.24 n=489    | %51.83 n=218     0.7659  hayır
-rsi_reversion       n=7,lo=10,hi=90                1d     londra | %55.89 n=365    | %45.86 n=157     0.9838  hayır
-streak_momentum     m=7                            1d     londra | % 55.8 n=500    | %49.57 n=232     0.9246  hayır
-rsi_reversion       n=14,lo=20,hi=80               3d     londra | %55.05 n=327    | %51.56 n=128     0.7435  hayır
-roc_reversion       n=15,z=3.0                     5d        all | %54.98 n=753    | %55.63 n=311     0.3086  hayır
-streak_momentum     m=6                            5d       asya | %54.82 n=976    | %50.13 n=389     0.9457  hayır
-streak_momentum     m=7                            5d       asya | %54.76 n=431    | %46.11 n=167     0.9837  hayır
-roc_reversion       n=5,z=3.0                      3d     londra | %54.57 n=361    | %50.96 n=157     0.8049  hayır
-zscore_reversion    n=10,z=2.5                     3d       asya | % 54.5 n=633    | %49.72 n=356     0.9549  hayır
-zscore_reversion    n=50,z=3.0                     2d       asya | %54.37 n=881    | %57.28 n=412     0.1029  hayır
-roc_reversion       n=5,z=3.0                      2d     londra | %54.33 n=381    | %53.75 n=160     0.5622  hayır
+roc_reversion       n=3,z=3.0                      3d     londra | %56.49 n=501    | %50.22 n=225     0.8888  hayır
+roc_reversion       n=5,z=3.0                      5d     londra | %56.21 n=354    | %43.84 n=146     0.9948  hayır
+rsi_reversion       n=14,lo=20,hi=80               1d     londra | %56.18 n=461    | %53.76 n=186     0.5608  hayır
+rsi_reversion       n=7,lo=10,hi=90                1d     londra | %55.47 n=375    | %48.75 n=160      0.923  hayır
+streak_momentum     m=7                            1d     londra | % 55.1 n=510    | %49.37 n=237     0.9349  hayır
+zscore_reversion    n=10,z=2.5                     3d       asya | %54.82 n=664    | % 48.3 n=352     0.9868  hayır
+roc_reversion       n=15,z=3.0                     5d        all | %54.74 n=760    | %55.52 n=326      0.317  hayır
+rsi_reversion       n=14,lo=20,hi=80               3d     londra | %54.65 n=333    | %51.88 n=133     0.7225  hayır
+streak_momentum     m=7                            5d       asya | %54.52 n=442    | %49.43 n=176     0.9042  hayır
+streak_momentum     m=6                            5d       asya | %54.45 n=1001   | % 51.0 n=402     0.8999  hayır
 roc_reversion       n=5,z=3.0                      2d ny_overlap | % 54.2 n=452    | %50.67 n=150     0.8197  hayır
-streak_momentum     m=6                            2d     londra | %54.19 n=943    | %47.29 n=387     0.9968  hayır
+zscore_reversion    n=50,z=3.0                     2d       asya | %54.19 n=908    | %56.22 n=418     0.2006  hayır
+zscore_reversion    n=10,z=2.5                     2d       asya | %54.13 n=654    | %50.86 n=348     0.8941  hayır
+roc_reversion       n=5,z=3.0                      3d     londra | %54.08 n=368    | %51.23 n=162     0.7878  hayır
+roc_reversion       n=3,z=3.0                      5d     londra | %54.03 n=472    | %47.66 n=214     0.9741  hayır
 
 Testi geçen strateji: 0 / 15 (eşik p < 0.0033)
