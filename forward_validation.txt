@@ -1,7 +1,7 @@
 Ön kayıtlı adayların ileri doğrulaması (yalnızca kayıt tarihinden sonraki veri)
 
-cross_ml_30m_p60  kayıt 2026-11-18  veri 2027-01-01 11:10 UTC'ye kadar  →  KALDI
-  ödeme %85: 1947.0 işlem, isabet %55.98, başa baş %54.05, işlem başı %3.57, p=0.0459
-  ödeme %75: 1947.0 işlem, isabet %55.98, başa baş %57.14, işlem başı %-2.03, p=0.8546
+cross_ml_30m_p60  kayıt 2026-11-18  veri 2027-01-01 23:25 UTC'ye kadar  →  GEÇTİ (%85 ödemede)
+  ödeme %85: 1872.0 işlem, isabet %57.43, başa baş %54.05, işlem başı %6.24, p=0.0018
+  ödeme %75: 1872.0 işlem, isabet %57.43, başa baş %57.14, işlem başı %0.49, p=0.4116
 
 Geçme kuralı: en az 300 işlem ve %85 ödemede p < 0.01. Geçse bile önce demo hesapta doğrulanmalı; %75 ödemede de kâr gerekir.

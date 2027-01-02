@@ -1,6 +1,6 @@
-Veri: 698,983 dakika, 10 çift
-Eğitim: 2026-10-20 09:52 → 2026-12-09 19:26
-Test:   2026-12-09 19:26 → 2027-01-01 11:10
+Veri: 699,859 dakika, 10 çift
+Eğitim: 2026-10-20 09:52 → 2026-12-09 20:30
+Test:   2026-12-09 20:30 → 2027-01-01 23:29
 Ödeme %85 → başa baş kazanma oranı %54.05
 Giriş gecikmesi: 0 mum, vadeler: 1, 2, 3, 5 dk
 Denenen kombinasyon: 1056
@@ -9,14 +9,14 @@ strateji            parametre                    vade      seans |          eği
 zscore_reversion    n=10,z=2.5                     2d       asya | %66.33 n=695    | %66.49 n=385        0.0  EVET
 zscore_reversion    n=10,z=2.5                     3d       asya | %65.82 n=708    | % 67.1 n=389        0.0  EVET
 zscore_reversion    n=10,z=2.5                     1d       asya | %64.92 n=687    | %68.94 n=367        0.0  EVET
-zscore_reversion    n=10,z=2.5                     2d        all | %64.86 n=2274   | %64.49 n=1118       0.0  EVET
-zscore_reversion    n=10,z=2.5                     1d        all | %64.47 n=2274   | %68.12 n=1098       0.0  EVET
+zscore_reversion    n=10,z=2.5                     2d        all | %64.88 n=2281   | %64.45 n=1111       0.0  EVET
+zscore_reversion    n=10,z=2.5                     1d        all | %64.36 n=2281   | %68.38 n=1091       0.0  EVET
 zscore_reversion    n=10,z=2.5                     5d       asya | %63.93 n=707    | %63.01 n=392     0.0002  EVET
-zscore_reversion    n=10,z=2.5                     3d        all | %63.62 n=2265   | %64.15 n=1113       0.0  EVET
+zscore_reversion    n=10,z=2.5                     3d        all | %63.64 n=2272   | % 64.1 n=1106       0.0  EVET
 zscore_reversion    n=20,z=3.0                     2d       asya | %63.41 n=481    | % 61.3 n=261     0.0111  hayır
-zscore_reversion    n=10,z=2.5                     5d        all | %62.23 n=2256   | % 63.5 n=1126       0.0  EVET
+zscore_reversion    n=10,z=2.5                     5d        all | %62.22 n=2263   | %63.54 n=1119       0.0  EVET
 zscore_reversion    n=20,z=3.0                     3d       asya | %61.89 n=475    | %61.89 n=244     0.0084  hayır
-zscore_reversion    n=20,z=3.0                     2d        all | %61.28 n=1888   | %63.76 n=872        0.0  EVET
+zscore_reversion    n=20,z=3.0                     2d        all | %61.33 n=1893   | %63.67 n=867        0.0  EVET
 roc_reversion       n=5,z=3.0                      3d     londra | %61.26 n=413    | %57.07 n=191     0.2227  hayır
 zscore_reversion    n=20,z=3.0                     1d       asya | %60.92 n=522    | %60.07 n=268     0.0277  hayır
 roc_reversion       n=1,z=2.0                      1d       asya | % 60.9 n=6305   | %59.35 n=2684       0.0  EVET
